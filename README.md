@@ -30,4 +30,3 @@ Instead of guessing from raw pixels, the program tracks key body points (**shoul
    ```
 
 3. Press **`q`** anytime to close the camera window and quit.
-# Body-Analyser
