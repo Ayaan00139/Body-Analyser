@@ -20,8 +20,9 @@ pose = mp_pose.Pose(
 
 def draw_dashboard(frame, result, alarm):
     frame_h, frame_w = frame.shape[:2]
-    dash_h = 380
-    dashboard = np.zeros((dash_h, frame_w, 3), dtype=np.uint8)
+    dash_w = 380
+    dashboard = np.zeros((frame_h, dash_w, 3), dtype=np.uint8)
+    cv2.line(dashboard, (0, 0), (0, frame_h), (60, 60, 60), 2)
     cv2.line(dashboard, (0, 0), (frame_w, 0), (60, 60, 60), 2)
     cv2.putText(dashboard, "SYSTEM: ACTIVE MONITORING", (25, 30), 
                 cv2.FONT_HERSHEY_SIMPLEX, 0.5, (140, 140, 140), 1)
@@ -35,7 +36,7 @@ def draw_dashboard(frame, result, alarm):
     ]
     
     card_y = 50
-    card_w = frame_w - 50
+    card_w = dash_w - 50
     card_h = 42
 
     for key, label in cards:
@@ -57,12 +58,13 @@ def draw_dashboard(frame, result, alarm):
                     cv2.FONT_HERSHEY_SIMPLEX, 0.65, text_color, 2)
         card_y += 55
 
-    return np.vstack([frame, dashboard])
+    return np.hstack([frame, dashboard])
 
 def open_camera():
     global display_window
     global alarm
     cam=cv2.VideoCapture(0)
+    cv2.namedWindow("Fall Detector", cv2.WINDOW_NORMAL | cv2.WINDOW_GUI_NORMAL)# makes it a normal window
     while cam.isOpened():
         success,frame=cam.read()
         if not success:
@@ -96,6 +98,7 @@ def open_camera():
                 result="Possible Fall"
             
         display_window = draw_dashboard(frame, result, alarm)
+        display_window = cv2.resize(display_window, (1800, 900))
         cv2.imshow("Fall Detector", display_window) # shows frame in window
         if cv2.waitKey(1) & 0xFF == ord('q'):
             break
