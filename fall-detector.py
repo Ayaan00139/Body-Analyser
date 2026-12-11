@@ -8,9 +8,8 @@ import numpy as np
 alarm=False
 
 hip_history = deque(maxlen=15) # Global 
-result_history =deque(maxlen=15)
 display_window=[]
-mp_pose = mp.solutions.pose
+mp_pose = mp.solutions.pose # type: ignore[assignment]
 
 pose = mp_pose.Pose(
     model_complexity=0,
