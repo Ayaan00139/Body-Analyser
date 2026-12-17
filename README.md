@@ -6,6 +6,14 @@ A real-time webcam body posture tracker and fall detector built in Python using 
 
 It watches your webcam feed live and figures out what position you're in—whether you are **standing**, **sitting**, **lying down**, or if you **just fell**. It also displays a clean live status dashboard right below the camera feed that flashes red if a fall is detected.
 
+---
+
+
+https://github.com/user-attachments/assets/7aed9932-8139-4cb6-b50b-c26990bd0215
+
+
+---
+
 ## How It Works
 
 Instead of guessing from raw pixels, the program tracks key body points (**shoulders, hips, and knees**) using MediaPipe Pose:
